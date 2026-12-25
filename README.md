@@ -11,8 +11,8 @@ failed requests, and streamed replies cut before they finished.
     streams   51 opened, 39 completed, 2 cut before the end marker (2 x eof), 10 still open at the end, 0 failed to open
     verdict   FAIL (budget: 0 failed, 0 cut)
 
-The command above is an example. The output under it is a real run: a
-Docker Swarm rolling update of the demo server in this repo
+The command above is an example. The output under it is a real run with
+10 streams: a Docker Swarm rolling update of the demo server in this repo
 ([raw file](results/raw/swarm-rolling/run-1.txt)). Every plain request
 was answered, and two streamed replies were cut off halfway. A probe
 that only sends plain requests would have called that deploy clean.
