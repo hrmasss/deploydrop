@@ -1,0 +1,16 @@
+variant   compose-recreate
+run       1 of 5
+date      2026-12-25T07:46:21Z
+deploy    docker compose -p ossb-deploydrop-compose -f compose.yaml up -d --force-recreate app
+software  Docker 29.10.2, Compose 5.8.1
+load      1.30 0.68 0.69 before (1, 5, 15 min, 6 cores)
+ Container ossb-deploydrop-compose-app-1 Recreate 
+ Container ossb-deploydrop-compose-app-1 Recreated 
+ Container ossb-deploydrop-compose-app-1 Starting 
+ Container ossb-deploydrop-compose-app-1 Started 
+
+command   exit 0 after 10.5 s
+requests  1110 sent, 207 failed (202 x reset, 5 x refused), longest gap 10.4 s
+streams   31 opened, 17 completed, 4 cut before the end marker (4 x eof), 10 still open at the end, 67 failed to open (64 x reset, 3 x eof)
+verdict   FAIL (budget: 0 failed, 0 cut)
+load      1.25 0.77 0.72 after

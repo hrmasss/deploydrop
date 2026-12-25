@@ -21,7 +21,7 @@ services:
     volumes:
       - sock:/var/run
   kamal:
-    image: ghcr.io/basecamp/kamal:v2.13.0
+    build: ./cli
     profiles: [cli]
     network_mode: service:builder
     volumes:

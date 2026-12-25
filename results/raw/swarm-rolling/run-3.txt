@@ -1,0 +1,13 @@
+variant   swarm-rolling
+run       3 of 5
+date      2026-12-25T08:00:39Z
+deploy    docker exec ossb-deploydrop-swarm docker service update --quiet --force demo
+software  Docker 29.10.2 in docker:29-dind
+load      0.04 0.39 0.65 before (1, 5, 15 min, 6 cores)
+demo
+
+command   exit 0 after 39.7 s
+requests  1695 sent, 0 failed, longest gap 0.0 s
+streams   57 opened, 42 completed, 5 cut before the end marker (5 x eof), 10 still open at the end, 0 failed to open
+verdict   FAIL (budget: 0 failed, 0 cut)
+load      0.20 0.37 0.62 after
