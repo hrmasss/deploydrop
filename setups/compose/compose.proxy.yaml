@@ -1,0 +1,9 @@
+# The demo server behind Caddy. Only Caddy publishes a port.
+services:
+  proxy:
+    image: caddy:2
+    command: caddy reverse-proxy --from :80 --to app:8080
+    ports:
+      - "127.0.0.1:${PORT}:80"
+  app:
+    image: ${IMAGE}

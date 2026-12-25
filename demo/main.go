@@ -4,8 +4,9 @@
 //	GET /stream   server-sent events: one tick every 250 ms for
 //	              --stream-seconds, then "data: [DONE]"
 //
-// On SIGTERM it stops accepting connections and gives requests in
-// flight up to --grace to finish, like a well-behaved app.
+// On SIGTERM it stops accepting connections and lets requests in flight
+// finish, like a well-behaved app. It sets no limit of its own on that:
+// how long a stream gets to finish is up to whatever stops the process.
 package main
 
 import (
@@ -22,8 +23,7 @@ import (
 
 func main() {
 	addr := flag.String("addr", ":8080", "listen address")
-	streamSeconds := flag.Int("stream-seconds", 5, "how long one /stream reply lasts")
-	grace := flag.Duration("grace", 8*time.Second, "time given to requests in flight on SIGTERM")
+	streamSeconds := flag.Int("stream-seconds", 15, "how long one /stream reply lasts")
 	flag.Parse()
 
 	mux := http.NewServeMux()
@@ -57,10 +57,6 @@ func main() {
 	stop := make(chan os.Signal, 1)
 	signal.Notify(stop, syscall.SIGTERM, os.Interrupt)
 	<-stop
-	log.Printf("shutting down, grace %s", *grace)
-	ctx, cancel := context.WithTimeout(context.Background(), *grace)
-	defer cancel()
-	if err := srv.Shutdown(ctx); err != nil {
-		log.Printf("shutdown: %v", err)
-	}
+	log.Print("shutting down, waiting for requests in flight")
+	srv.Shutdown(context.Background())
 }

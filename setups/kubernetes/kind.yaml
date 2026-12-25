@@ -1,0 +1,9 @@
+# One node. The NodePort of the demo service is reachable on 127.0.0.1:PORT.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      - containerPort: 30080
+        hostPort: PORT
+        listenAddress: 127.0.0.1

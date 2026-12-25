@@ -1,0 +1,6 @@
+# The demo server on its own, port published straight from the container.
+services:
+  app:
+    image: ${IMAGE}
+    ports:
+      - "127.0.0.1:${PORT}:8080"

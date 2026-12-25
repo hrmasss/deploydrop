@@ -1,0 +1,11 @@
+# The shutdown delay: the pod waits 5 s before SIGTERM reaches the app,
+# so the node has time to stop sending it new connections.
+spec:
+  template:
+    spec:
+      containers:
+        - name: demo
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 5
