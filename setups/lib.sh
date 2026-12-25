@@ -41,6 +41,7 @@ wait_quiet() {
 
 # measure VARIANT COMMAND... runs the deploy command under deploydrop
 # RUNS times and saves each run to results/raw/VARIANT/run-N.txt.
+# Set SOFTWARE first: the versions of what is being measured.
 measure() {
 	variant=$1
 	shift
@@ -54,9 +55,12 @@ measure() {
 			echo "run       $i of $RUNS"
 			echo "date      $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 			echo "deploy    $*"
+			echo "software  $SOFTWARE"
 			echo "load      $(cut -d' ' -f1-3 /proc/loadavg) before (1, 5, 15 min, $(nproc) cores)"
+			# The demo's streams last 15 s. Opening the 10 streams over
+			# 15 s puts them at evenly spread ages when the deploy starts.
 			"$ROOT/bin/deploydrop" run --url "$BASE/healthz" --rate 20 \
-				--stream-url "$BASE/stream" --streams 5 -- "$@" 2>&1 || true
+				--stream-url "$BASE/stream" --streams 10 --before 15s -- "$@" 2>&1 || true
 			echo "load      $(cut -d' ' -f1-3 /proc/loadavg) after"
 		} | tee "$out/run-$i.txt"
 		sleep 5 # let old containers finish exiting before the next run

@@ -17,4 +17,5 @@ docker exec "$node" docker swarm init >/dev/null
 docker exec "$node" docker service create --name demo --replicas 2 \
 	--publish 8080:8080 "$IMAGE"
 
+SOFTWARE="Docker $(docker exec "$node" docker version --format '{{.Server.Version}}') in docker:29-dind"
 measure swarm-rolling docker exec "$node" docker service update --quiet --force demo

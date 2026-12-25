@@ -84,7 +84,7 @@ with `pkill -x demo`.
 | `--streams` | 5 | streams to hold open on `--stream-url` |
 | `--end-marker` | `[DONE]` | text that marks a stream as finished |
 | `--stream-idle` | 10s | a stream with no bytes for this long counts as cut |
-| `--before` | 2s | probe this long before starting the command |
+| `--before` | 2s | probe this long before starting the command; the streams open spread over this time |
 | `--after` | 30s | keep probing this long after the command exits |
 | `--max-failed` | 0 | budget: failed requests allowed |
 | `--max-cut` | 0 | budget: cut streams allowed |

@@ -81,7 +81,7 @@ func TestStreamEndings(t *testing.T) {
 			h.retry = 20 * time.Millisecond
 			ctx, cancel := context.WithTimeout(context.Background(), 300*time.Millisecond)
 			defer cancel()
-			h.hold(ctx, 2)
+			h.hold(ctx, 2, 0)
 
 			s := h.stats
 			if s.opened != s.completed+s.cut+s.stillOpen {

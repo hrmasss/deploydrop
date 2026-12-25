@@ -1,0 +1,19 @@
+variant   kubernetes-rolling
+run       5 of 5
+date      2026-12-25T07:40:58Z
+deploy    sh -c kubectl rollout restart deployment/demo && kubectl rollout status deployment/demo
+software  kind v0.33.0, Kubernetes v1.37.0
+load      0.26 0.44 0.68 before (1, 5, 15 min, 6 cores)
+deployment.apps/demo restarted
+Waiting for deployment "demo" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "demo" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "demo" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "demo" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "demo" rollout to finish: 1 old replicas are pending termination...
+deployment "demo" successfully rolled out
+
+command   exit 0 after 1.0 s
+requests  921 sent, 14 failed (14 x reset), longest gap 0.5 s
+streams   31 opened, 21 completed, 0 cut before the end marker, 10 still open at the end, 0 failed to open
+verdict   FAIL (budget: 0 failed, 0 cut)
+load      0.39 0.43 0.67 after

@@ -18,4 +18,5 @@ until $lab exec -T server docker info >/dev/null 2>&1; do sleep 1; done
 until $lab exec -T builder docker info >/dev/null 2>&1; do sleep 1; done
 
 $kamal setup
+SOFTWARE="Kamal $($kamal version), $($lab exec -T server docker ps --filter name=kamal-proxy --format '{{.Image}}')"
 measure kamal-default $kamal deploy

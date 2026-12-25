@@ -41,7 +41,7 @@ func main() {
 		streams   = fs.Int("streams", 5, "streams to hold open on --stream-url")
 		marker    = fs.String("end-marker", "[DONE]", "text that marks a stream as finished")
 		idle      = fs.Duration("stream-idle", 10*time.Second, "a stream with no bytes for this long counts as cut")
-		before    = fs.Duration("before", 2*time.Second, "probe this long before starting the command")
+		before    = fs.Duration("before", 2*time.Second, "probe this long before starting the command; the streams open spread over this time")
 		after     = fs.Duration("after", 30*time.Second, "keep probing this long after the command exits")
 		maxFailed = fs.Int("max-failed", 0, "budget: failed requests allowed")
 		maxCut    = fs.Int("max-cut", 0, "budget: cut streams allowed")
@@ -68,7 +68,7 @@ func main() {
 	if *streamURL != "" && *streams > 0 {
 		h = newStreamHolder(*streamURL, *marker, *idle)
 		wg.Add(1)
-		go func() { defer wg.Done(); h.hold(probing, *streams) }()
+		go func() { defer wg.Done(); h.hold(probing, *streams, *before) }()
 	}
 
 	r := report{cmdExit: -1, maxFailed: *maxFailed, maxCut: *maxCut}

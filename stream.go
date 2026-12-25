@@ -57,18 +57,20 @@ func newStreamHolder(url, marker string, idle time.Duration) *streamHolder {
 
 // hold keeps n streams open until ctx is done. Each slot reopens its
 // stream as soon as the previous one ends.
-func (h *streamHolder) hold(ctx context.Context, n int) {
+//
+// The slots open their first stream spread evenly over spread. Streams
+// that all start together are all at the same point in their reply when
+// the deploy hits, and then they are all cut or all spared together.
+func (h *streamHolder) hold(ctx context.Context, n int, spread time.Duration) {
 	var wg sync.WaitGroup
 	for i := 0; i < n; i++ {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
+			sleep(ctx, spread*time.Duration(i)/time.Duration(n))
 			for ctx.Err() == nil {
 				if !h.one(ctx) {
-					select {
-					case <-ctx.Done():
-					case <-time.After(h.retry):
-					}
+					sleep(ctx, h.retry)
 				}
 			}
 		}()

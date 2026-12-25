@@ -17,6 +17,7 @@ sed "s/IMAGE/$IMAGE/" demo.yaml | kubectl apply -f -
 kubectl rollout status deployment/demo
 roll="kubectl rollout restart deployment/demo && kubectl rollout status deployment/demo"
 
+SOFTWARE="$(kind version | cut -d' ' -f1-2), Kubernetes $(kubectl get nodes -o jsonpath='{.items[0].status.nodeInfo.kubeletVersion}')"
 measure kubernetes-rolling sh -c "$roll"
 
 kubectl patch deployment demo --patch-file delay.yaml

@@ -10,9 +10,11 @@ plain="docker compose -p ${PREFIX}compose -f compose.yaml"
 proxy="docker compose -p ${PREFIX}compose-proxy -f compose.proxy.yaml"
 trap '$plain down; $proxy down' EXIT
 
+SOFTWARE="Docker $(docker version --format '{{.Server.Version}}'), Compose $(docker compose version --short)"
 $plain up -d
 measure compose-recreate $plain up -d --force-recreate app
 $plain down
 
+SOFTWARE="$SOFTWARE, Caddy $(docker run --rm caddy:2 caddy version | cut -d' ' -f1)"
 $proxy up -d
 measure compose-proxy $proxy up -d --force-recreate app
