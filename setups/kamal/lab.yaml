@@ -1,0 +1,32 @@
+# A two-machine lab for Kamal, all in containers:
+#   server   the machine Kamal deploys to (Docker plus sshd)
+#   builder  the machine Kamal runs on (its own Docker daemon, which
+#            builds the image and hosts Kamal's local registry)
+#   kamal    the Kamal CLI, sharing the builder's network and Docker socket
+services:
+  server:
+    build: ./server
+    privileged: true
+    environment:
+      DOCKER_TLS_CERTDIR: ""
+    ports:
+      - "127.0.0.1:${PORT}:80"
+    volumes:
+      - ./.keys/id.pub:/root/.ssh/authorized_keys:ro
+  builder:
+    image: docker:29-dind
+    privileged: true
+    environment:
+      DOCKER_TLS_CERTDIR: ""
+    volumes:
+      - sock:/var/run
+  kamal:
+    image: ghcr.io/basecamp/kamal:v2.13.0
+    profiles: [cli]
+    network_mode: service:builder
+    volumes:
+      - sock:/var/run
+      - ../..:/workdir:ro
+      - ./.keys:/keys:ro
+volumes:
+  sock:

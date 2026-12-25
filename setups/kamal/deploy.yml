@@ -1,0 +1,18 @@
+# Kamal defaults everywhere. Only what is needed to find the app is set.
+service: demo
+image: demo
+servers:
+  - server
+proxy:
+  ssl: false
+  app_port: 8080
+  healthcheck:
+    path: /healthz
+registry:
+  server: localhost:5555
+builder:
+  arch: amd64
+  context: .
+  dockerfile: demo/Dockerfile
+ssh:
+  keys: [/keys/id]

@@ -17,4 +17,4 @@ docker exec "$node" docker swarm init >/dev/null
 docker exec "$node" docker service create --name demo --replicas 2 \
 	--publish 8080:8080 "$IMAGE"
 
-measure swarm-rolling docker exec "$node" docker service update --force demo
+measure swarm-rolling docker exec "$node" docker service update --quiet --force demo
