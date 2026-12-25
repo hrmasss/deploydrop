@@ -6,15 +6,16 @@ failed requests, and streamed replies cut before they finished.
     deploydrop run --url https://app.example/healthz --rate 20 \
       --stream-url https://app.example/chat/stream --streams 5 -- ./deploy.sh
 
-    command   exit 0 after 32.5 s
-    requests  1290 sent, 0 failed, longest gap 0.0 s
-    streams   25 opened, 15 completed, 5 cut before the end marker (5 x eof), 5 still open at the end, 0 failed to open
+    command   exit 0 after 31.4 s
+    requests  1529 sent, 0 failed, longest gap 0.0 s
+    streams   51 opened, 39 completed, 2 cut before the end marker (2 x eof), 10 still open at the end, 0 failed to open
     verdict   FAIL (budget: 0 failed, 0 cut)
 
-That output is a real run: a Docker Swarm rolling update of the demo
-server in this repo. Every plain request was answered, and five streamed
-replies were cut off halfway. A request probe alone would have called
-that deploy clean.
+The command above is an example. The output under it is a real run: a
+Docker Swarm rolling update of the demo server in this repo
+([raw file](results/raw/swarm-rolling/run-1.txt)). Every plain request
+was answered, and two streamed replies were cut off halfway. A probe
+that only sends plain requests would have called that deploy clean.
 
 ## What it does
 
@@ -25,7 +26,9 @@ that deploy clean.
   fewer requests.
 - Holds `--streams` streams open on `--stream-url` (server-sent events or
   any chunked HTTP reply) and reopens each one when it ends. A stream
-  that ends before the end marker arrived is counted as cut.
+  that ends before the end marker arrived is counted as cut. The first
+  opens are spread over `--before`, so set that to about the length of
+  one reply if you want the streams at mixed ages when the deploy starts.
 - Prints failures by cause, the longest gap, and one verdict line.
   Exits 1 when the run is over budget.
 - Appends a markdown summary to `$GITHUB_STEP_SUMMARY` when that is set,
@@ -129,7 +132,35 @@ the request probe already covers "the server did not answer".
 
 ## Measurements
 
-MEASUREMENTS
+The demo server was redeployed five times with each of these setups on
+one box. Each cell is the median, with the lowest and highest run in
+brackets.
+
+| Variant | Runs | Requests failed | Longest gap, s | Streams cut, of 10 held | Deploy took, s | Load before |
+|---|---|---|---|---|---|---|
+| compose-recreate | 5 | 206 (206 to 207) | 10.3 (10.3 to 10.4) | 4 (4 to 4) | 10.5 (10.4 to 10.5) | 1.45 (1.30 to 1.55) |
+| compose-proxy | 5 | 205 (204 to 206) | 10.2 (10.2 to 10.3) | 4 (4 to 4) | 10.4 (10.4 to 10.5) | 1.01 (0.31 to 1.39) |
+| swarm-rolling | 5 | 0 (0 to 0) | 0.0 (0.0 to 0.0) | 3 (2 to 5) | 39.7 (31.4 to 84.9) | 0.21 (0.04 to 0.49) |
+| kamal-default | 5 | 0 (0 to 0) | 0.0 (0.0 to 0.0) | 0 (0 to 0) | 16.9 (16.9 to 18.4) | 0.34 (0.17 to 0.69) |
+| kubernetes-rolling | 5 | 14 (13 to 17) | 0.5 (0.5 to 0.5) | 0 (0 to 0) | 1.0 (1.0 to 1.0) | 0.45 (0.25 to 0.90) |
+| kubernetes-rolling-delay | 5 | 0 (0 to 0) | 0.0 (0.0 to 0.0) | 0 (0 to 0) | 1.0 (1.0 to 1.2) | 0.44 (0.28 to 0.61) |
+| coolify | 0 | not measured | | | | |
+
+What stands out:
+
+- Recreating a Compose container failed about 206 requests over 10 s
+  and cut 4 of 10 streams, with or without a proxy in front.
+- A Swarm rolling update failed no request and still cut 2 to 5 of 10
+  streams in every run.
+- Kamal with its defaults dropped nothing.
+- A Kubernetes rolling update failed 13 to 17 requests. A 5 s shutdown
+  delay took that to zero. No stream was cut either way.
+- Coolify was not measured.
+
+The streams in these runs last 15 s, and the stream column depends on
+that. [results/README.md](results/README.md) has the method, a note on
+every row, the limits, and the one command that reruns each row. The
+raw output of every run is in [results/raw/](results/raw/).
 
 ## Limits
 
@@ -144,9 +175,9 @@ MEASUREMENTS
   cut.
 - Streams are opened only by GET, with no request body and no extra
   headers. An endpoint that needs a POST or a token cannot be held open.
-- The measurements above are one box, one demo server and a handful of
-  runs per setup. They show what each setup does by default to this
-  server. They are not a ranking.
+- The measurements above are one box, one demo server and five runs per
+  setup. They show what each setup does by default to this server. They
+  are not a ranking.
 - There is no release and no package yet. Build it from source.
 
 ## Where this sits

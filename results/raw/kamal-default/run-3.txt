@@ -1,0 +1,136 @@
+variant   kamal-default
+run       3 of 5
+date      2026-12-25T09:07:39Z
+deploy    docker compose -p ossb-deploydrop-kamal -f lab.yaml run --rm -T kamal deploy -c setups/kamal/deploy.yml
+software  Kamal 2.13.0, basecamp/kamal-proxy:v0.10.5
+load      0.69 0.70 1.58 before (1, 5, 15 min, 6 cores)
+ Container ossb-deploydrop-kamal-builder-1 Running 
+ Container ossb-deploydrop-kamal-kamal-run-eebdc769d8e4 Creating 
+ Container ossb-deploydrop-kamal-kamal-run-eebdc769d8e4 Created 
+Build and push app image...
+  INFO [ce1fb9da] Running docker --version && docker buildx version on localhost
+  INFO [ce1fb9da] Finished in 0.058 seconds with exit status 0 (successful).
+  INFO [9f0b8dbb] Running docker start kamal-docker-registry || docker run --detach -p 127.0.0.1:5555:5000 --name kamal-docker-registry registry:3 on localhost
+  INFO [9f0b8dbb] Finished in 0.015 seconds with exit status 0 (successful).
+Building with uncommitted changes:
+ M README.md
+ M results/table.sh
+ D setups/kamal/cli/Dockerfile
+ M setups/kamal/lab.yaml
+ M setups/kamal/run.sh
+ M setups/kamal/server/Dockerfile
+ M setups/lib.sh
+?? results/README.md
+?? results/raw/kamal-default/
+  INFO [add37fe0] Running docker buildx inspect kamal-local-registry-docker-container-8f5ae0646e81 on localhost
+  WARN Missing compatible builder, so creating a new one first
+  INFO [46985126] Running docker buildx rm kamal-local-registry-docker-container-8f5ae0646e81 on localhost
+  INFO [ed1be70b] Running docker buildx create --name kamal-local-registry-docker-container-8f5ae0646e81 --driver=docker-container --driver-opt network=host on localhost
+  INFO [ed1be70b] Finished in 0.080 seconds with exit status 0 (successful).
+  INFO [1bc9228e] Running docker buildx build --output=type=registry --platform linux/amd64 --builder kamal-local-registry-docker-container-8f5ae0646e81 -t localhost:5555/demo:bf392b33f446060cb8928d14afc881628bf38716_uncommitted_422c96ffee653f4d -t localhost:5555/demo:latest --label service="demo" --file demo/Dockerfile . 2>&1 on localhost
+ DEBUG [1bc9228e] Command: docker buildx build --output=type=registry --platform linux/amd64 --builder kamal-local-registry-docker-container-8f5ae0646e81 -t localhost:5555/demo:bf392b33f446060cb8928d14afc881628bf38716_uncommitted_422c96ffee653f4d -t localhost:5555/demo:latest --label service="demo" --file demo/Dockerfile . 2>&1
+ DEBUG [1bc9228e] 	#0 building with "kamal-local-registry-docker-container-8f5ae0646e81" instance using docker-container driver
+ DEBUG [1bc9228e] 	
+ DEBUG [1bc9228e] 	#1 [internal] load build definition from Dockerfile
+ DEBUG [1bc9228e] 	#1 transferring dockerfile: 311B done
+ DEBUG [1bc9228e] 	#1 DONE 0.0s
+ DEBUG [1bc9228e] 	
+ DEBUG [1bc9228e] 	#2 [internal] load metadata for docker.io/library/golang:1.27
+ DEBUG [1bc9228e] 	#2 DONE 0.9s
+ DEBUG [1bc9228e] 	
+ DEBUG [1bc9228e] 	#3 [internal] load .dockerignore
+ DEBUG [1bc9228e] 	#3 transferring context: 2B done
+ DEBUG [1bc9228e] 	#3 DONE 0.0s
+ DEBUG [1bc9228e] 	
+ DEBUG [1bc9228e] 	#4 [build 1/5] FROM docker.io/library/golang:1.27@sha256:3e9fdd830830e9c6005d172aefd8a14aa1fd193c9975c6cb244b7810173f6d1a
+ DEBUG [1bc9228e] 	#4 resolve docker.io/library/golang:1.27@sha256:3e9fdd830830e9c6005d172aefd8a14aa1fd193c9975c6cb244b7810173f6d1a done
+ DEBUG [1bc9228e] 	#4 DONE 0.0s
+ DEBUG [1bc9228e] 	
+ DEBUG [1bc9228e] 	#5 [internal] load build context
+ DEBUG [1bc9228e] 	#5 transferring context: 2.16kB done
+ DEBUG [1bc9228e] 	#5 DONE 0.0s
+ DEBUG [1bc9228e] 	
+ DEBUG [1bc9228e] 	#6 [build 3/5] COPY go.mod ./
+ DEBUG [1bc9228e] 	#6 CACHED
+ DEBUG [1bc9228e] 	
+ DEBUG [1bc9228e] 	#7 [build 4/5] COPY demo ./demo
+ DEBUG [1bc9228e] 	#7 CACHED
+ DEBUG [1bc9228e] 	
+ DEBUG [1bc9228e] 	#8 [build 5/5] RUN CGO_ENABLED=0 go build -o /demo ./demo
+ DEBUG [1bc9228e] 	#8 CACHED
+ DEBUG [1bc9228e] 	
+ DEBUG [1bc9228e] 	#9 [build 2/5] WORKDIR /src
+ DEBUG [1bc9228e] 	#9 CACHED
+ DEBUG [1bc9228e] 	
+ DEBUG [1bc9228e] 	#10 [stage-1 1/1] COPY --from=build /demo /demo
+ DEBUG [1bc9228e] 	#10 CACHED
+ DEBUG [1bc9228e] 	
+ DEBUG [1bc9228e] 	#11 exporting to image
+ DEBUG [1bc9228e] 	#11 exporting layers done
+ DEBUG [1bc9228e] 	#11 exporting manifest sha256:e1e58f5778248f193b7c07be1bd5966faeff7696031457ff9fdc762a71412137 done
+ DEBUG [1bc9228e] 	#11 exporting config sha256:f724e3aa27eec42906ffeb8c9f4937dd7d3f66aa188d9856995f5b08e837831f done
+ DEBUG [1bc9228e] 	#11 exporting attestation manifest sha256:cc10cf39e901bc299b55aea8dfb33eba4247b5ae06872e3415097809e6ea5ff3 0.0s done
+ DEBUG [1bc9228e] 	#11 exporting manifest list sha256:d8f620c58b4bbeda5a66656b8c78363263cb54245a19186374f43a1405956bd4 0.0s done
+ DEBUG [1bc9228e] 	#11 pushing layers 0.0s done
+ DEBUG [1bc9228e] 	#11 pushing manifest for localhost:5555/demo:bf392b33f446060cb8928d14afc881628bf38716_uncommitted_422c96ffee653f4d@sha256:d8f620c58b4bbeda5a66656b8c78363263cb54245a19186374f43a1405956bd4 0.0s done
+ DEBUG [1bc9228e] 	#11 pushing layers done
+ DEBUG [1bc9228e] 	#11 pushing manifest for localhost:5555/demo:latest@sha256:d8f620c58b4bbeda5a66656b8c78363263cb54245a19186374f43a1405956bd4 done
+ DEBUG [1bc9228e] 	#11 DONE 0.1s
+  INFO [1bc9228e] Finished in 1.175 seconds with exit status 0 (successful).
+Setting up local registry port forwarding to server...
+  INFO [f0744334] Running docker image rm --force localhost:5555/demo:bf392b33f446060cb8928d14afc881628bf38716_uncommitted_422c96ffee653f4d on server
+  INFO [f0744334] Finished in 0.012 seconds with exit status 0 (successful).
+  INFO [76cc2b8a] Running docker pull localhost:5555/demo:bf392b33f446060cb8928d14afc881628bf38716_uncommitted_422c96ffee653f4d on server
+  INFO [76cc2b8a] Finished in 0.072 seconds with exit status 0 (successful).
+  INFO [08087952] Running docker inspect -f '{{ .Config.Labels.service }}' localhost:5555/demo:bf392b33f446060cb8928d14afc881628bf38716_uncommitted_422c96ffee653f4d | grep -x demo || (echo "Image localhost:5555/demo:bf392b33f446060cb8928d14afc881628bf38716_uncommitted_422c96ffee653f4d is missing the 'service' label" && exit 1) on server
+  INFO [08087952] Finished in 0.016 seconds with exit status 0 (successful).
+  INFO [300fc861] Running /usr/bin/env mkdir -p .kamal on server
+  INFO [300fc861] Finished in 0.002 seconds with exit status 0 (successful).
+Acquiring the deploy lock...
+Ensure kamal-proxy is running...
+  INFO [13e24c82] Running docker network create kamal on server
+  INFO [ae242d98] Running docker inspect kamal-proxy --format '{{.Config.Image}}' | awk -F: '{print $NF}' on server
+  INFO [ae242d98] Finished in 0.012 seconds with exit status 0 (successful).
+  INFO [7197bd74] Running /usr/bin/env mkdir -p .kamal/proxy/apps-config on server
+  INFO [7197bd74] Finished in 0.002 seconds with exit status 0 (successful).
+  INFO [d04ba7c0] Running docker container start kamal-proxy || echo $(cat .kamal/proxy/options 2> /dev/null || echo "--publish 80:80 --publish 443:443 --log-opt max-size=10m") $(cat .kamal/proxy/image 2> /dev/null || echo "basecamp/kamal-proxy"):$(cat .kamal/proxy/image_version 2> /dev/null || echo "v0.10.5") $(cat .kamal/proxy/run_command 2> /dev/null || echo "") | xargs docker run --name kamal-proxy --network kamal --detach --restart unless-stopped --volume kamal-proxy-config:/home/kamal-proxy/.config/kamal-proxy --volume $PWD/.kamal/proxy/apps-config:/home/kamal-proxy/.apps-config on server
+  INFO [d04ba7c0] Finished in 0.011 seconds with exit status 0 (successful).
+Detect stale containers...
+  INFO [74d22720] Running docker ps --filter label=service=demo --filter label=destination= --filter label=role=web --format "{{.Names}}" | while read line; do echo ${line#demo-web-}; done on server
+  INFO [74d22720] Finished in 0.018 seconds with exit status 0 (successful).
+  INFO [47d843cc] Running /usr/bin/env sh -c 'docker ps --latest --format '\''{{.Names}}'\'' --filter label=service=demo --filter label=destination= --filter label=role=web --filter status=running --filter status=restarting --filter ancestor=$(docker image ls --filter reference=localhost:5555/demo:latest --format '\''{{.ID}}'\'') ; docker ps --latest --format '\''{{.Names}}'\'' --filter label=service=demo --filter label=destination= --filter label=role=web --filter status=running --filter status=restarting' | head -1 | while read line; do echo ${line#demo-web-}; done on server
+  INFO [47d843cc] Finished in 0.043 seconds with exit status 0 (successful).
+Start container with version bf392b33f446060cb8928d14afc881628bf38716_uncommitted_422c96ffee653f4d (or reboot if already running)...
+  INFO [3313f2fc] Running docker container ls --all --filter 'name=^demo-web-bf392b33f446060cb8928d14afc881628bf38716_uncommitted_422c96ffee653f4d$' --quiet on server
+  INFO [3313f2fc] Finished in 0.012 seconds with exit status 0 (successful).
+  INFO [8c48e962] Running /usr/bin/env sh -c 'docker ps --latest --format '\''{{.Names}}'\'' --filter label=service=demo --filter label=destination= --filter label=role=web --filter status=running --filter status=restarting --filter ancestor=$(docker image ls --filter reference=localhost:5555/demo:latest --format '\''{{.ID}}'\'') ; docker ps --latest --format '\''{{.Names}}'\'' --filter label=service=demo --filter label=destination= --filter label=role=web --filter status=running --filter status=restarting' | head -1 | while read line; do echo ${line#demo-web-}; done on server
+  INFO [8c48e962] Finished in 0.047 seconds with exit status 0 (successful).
+  INFO [98da247b] Running /usr/bin/env mkdir -p .kamal/apps/demo/env/roles on server
+  INFO [98da247b] Finished in 0.002 seconds with exit status 0 (successful).
+  INFO Uploading .kamal/apps/demo/env/roles/web.env 100.0%
+  INFO [28d67e7e] Running docker run --detach --restart unless-stopped --name demo-web-bf392b33f446060cb8928d14afc881628bf38716_uncommitted_422c96ffee653f4d --network kamal --hostname server-3cd43fd06737 --env KAMAL_CONTAINER_NAME="demo-web-bf392b33f446060cb8928d14afc881628bf38716_uncommitted_422c96ffee653f4d" --env KAMAL_VERSION="bf392b33f446060cb8928d14afc881628bf38716_uncommitted_422c96ffee653f4d" --env KAMAL_HOST="server" --env-file .kamal/apps/demo/env/roles/web.env --log-opt max-size="10m" --label service="demo" --label role="web" --label destination localhost:5555/demo:bf392b33f446060cb8928d14afc881628bf38716_uncommitted_422c96ffee653f4d on server
+  INFO [28d67e7e] Finished in 0.138 seconds with exit status 0 (successful).
+  INFO [3be3946c] Running docker container ls --all --filter 'name=^demo-web-bf392b33f446060cb8928d14afc881628bf38716_uncommitted_422c96ffee653f4d$' --quiet on server
+  INFO [3be3946c] Finished in 0.015 seconds with exit status 0 (successful).
+  INFO [baf476b5] Running docker exec kamal-proxy kamal-proxy deploy demo-web --target="b8f43085e621:8080" --deploy-timeout="30s" --drain-timeout="30s" --health-check-path="/healthz" --buffer-requests --buffer-responses --log-request-header="Cache-Control" --log-request-header="Last-Modified" --log-request-header="User-Agent" on server
+  INFO [baf476b5] Finished in 14.065 seconds with exit status 0 (successful).
+  INFO First web container is healthy on server, booting any other roles
+  INFO [e493e2a1] Running docker container ls --all --filter 'name=^demo-web-bf392b33f446060cb8928d14afc881628bf38716_uncommitted_f96e857aa3491c42$' --quiet | xargs docker stop on server
+  INFO [e493e2a1] Finished in 0.110 seconds with exit status 0 (successful).
+  INFO [ae0bed3e] Running docker tag localhost:5555/demo:bf392b33f446060cb8928d14afc881628bf38716_uncommitted_422c96ffee653f4d localhost:5555/demo:latest on server
+  INFO [ae0bed3e] Finished in 0.024 seconds with exit status 0 (successful).
+Prune old containers and images...
+  INFO [5f40c0c0] Running docker ps -q -a --filter label=service=demo --filter label=destination= --filter status=created --filter status=exited --filter status=dead | tail -n +6 | while read container_id; do docker rm $container_id; done on server
+  INFO [5f40c0c0] Finished in 0.018 seconds with exit status 0 (successful).
+  INFO [7b53755e] Running docker image prune --force --filter label=service=demo on server
+  INFO [7b53755e] Finished in 0.014 seconds with exit status 0 (successful).
+  INFO [5ea4e870] Running docker image ls --filter label=service=demo --format '{{.ID}} {{.Repository}}:{{.Tag}}' | grep -v -w "$(docker container ls -a --format '{{.Image}}\|' --filter label=service=demo | tr -d '\n')localhost:5555/demo:<none>\|[^ ]*:latest\(-[^ ]*\)\?$" | while read image tag; do docker rmi $tag; done on server
+  INFO [5ea4e870] Finished in 0.032 seconds with exit status 0 (successful).
+Releasing the deploy lock...
+  Finished all in 16.3 seconds
+
+command   exit 0 after 16.9 s
+requests  1239 sent, 0 failed, longest gap 0.0 s
+streams   42 opened, 32 completed, 0 cut before the end marker, 10 still open at the end, 0 failed to open
+verdict   PASS (budget: 0 failed, 0 cut)
+load      0.33 0.60 1.49 after

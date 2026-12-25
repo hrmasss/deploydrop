@@ -31,9 +31,9 @@ wait_up() {
 	return 1
 }
 
-# wait_quiet blocks until the box is quiet, for 10 minutes at most.
+# wait_quiet blocks until the box is quiet, for an hour at most.
 wait_quiet() {
-	for _ in $(seq 120); do
+	for _ in $(seq 720); do
 		awk -v max="$QUIET" '{ exit !($1 < max) }' /proc/loadavg && return 0
 		sleep 5
 	done

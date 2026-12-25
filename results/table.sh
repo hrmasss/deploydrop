@@ -8,7 +8,7 @@ spread() {
 	sort -n | awk '{ v[NR] = $1 } END { printf "%s (%s to %s)", v[int((NR + 1) / 2)], v[1], v[NR] }'
 }
 
-echo "| Variant | Runs | Requests failed | Longest gap, s | Streams cut | Deploy took, s | Load before |"
+echo "| Variant | Runs | Requests failed | Longest gap, s | Streams cut, of 10 held | Deploy took, s | Load before |"
 echo "|---|---|---|---|---|---|---|"
 for variant in compose-recreate compose-proxy swarm-rolling kamal-default \
 	kubernetes-rolling kubernetes-rolling-delay; do
@@ -21,3 +21,4 @@ for variant in compose-recreate compose-proxy swarm-rolling kamal-default \
 	load=$(awk '/^load .* before/ { print $2 }' "$variant"/run-*.txt | spread)
 	echo "| $variant | $runs | $failed | $gap | $cut | $took | $load |"
 done
+echo "| coolify | 0 | not measured | | | | |"
